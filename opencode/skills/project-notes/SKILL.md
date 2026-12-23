@@ -3,7 +3,11 @@ name: project-notes
 description: Capture, find or summarize private workspace notes, decisions, ideas and checkpoints.
 ---
 Resolve the canonical workspace root (Git top level, otherwise the current
-project directory). Use a separate file per workspace beneath
+project directory). If `.ai/.workspace-memory` exists at the root, verify
+the destination is ignored by Git and isn't linked or tracked before writing.
+Use SESSION.md for checkpoints, DECISIONS.md for choices, PARKING-LOT.md for
+ideas, NEXT.md for one next action, ROADMAP.md for milestones and CONTEXT.md
+for stable facts. Keep existing entries. Otherwise use a separate file per workspace beneath
 ~/.local/state/ai-workspace/notes/ (on Windows, ~ means the user's home).
 Name it with the SHA-256 hex digest of the canonical absolute path encoded
 as UTF-8, followed by .md. Never use a remote URL or branch as

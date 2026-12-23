@@ -3,6 +3,8 @@
 !/README.md
 !/install.sh
 !/install.py
+!/memory.py
+!/test_kit.py
 !/CATALOG.md
 !/.github/
 !/.github/workflows/
