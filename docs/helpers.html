@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode Setup · Helper library</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="./">OpenCode Setup</a><nav>
+<a href="#library">Library</a> <a href="#themes">Themes</a>
+<a href="https://github.com/jaquevan/OpenCode-Setup/blob/main/GUIDE.md">Guide</a>
+<a href="https://github.com/jaquevan/OpenCode-Setup">GitHub ↗</a>
+</nav></header>
+<main>
+<section id="library">
+<h1>Helper library</h1>
+<div class="filters">
+<input type="search" id="query" aria-label="Search helpers" placeholder="Search helpers, e.g. checkpoint">
+<select id="kind" aria-label="Filter by type"><option value="">All types</option><option>Skill</option><option>Agent</option><option>Command</option></select>
+</div>
+<p id="count" role="status"></p>
+<div id="results"></div>
+<noscript>Enable JavaScript for search or <a href="https://github.com/jaquevan/OpenCode-Setup/blob/main/CATALOG.md">read the catalog</a>.</noscript>
+</section>
+<section id="themes"><h2>Theme previews</h2>
+<p>Illustrative palettes. Run <code>/themes</code> to see actual terminal colors. System follows your terminal when supported.</p>
+<div class="palettes">
+<pre>Zenburn
+<b>›</b> /focus
+<em>✓</em> Tests passed</pre>
+<pre>Tokyo Night
+<b>›</b> /focus
+<em>✓</em> Tests passed</pre>
+<pre>OpenCode
+<b>›</b> /focus
+<em>✓</em> Tests passed</pre>
+<pre>System
+<b>›</b> /focus
+<em>✓</em> Tests passed</pre>
+</div></section>
+</main>
+<footer>OpenCode Setup · MIT · <a href="https://github.com/jaquevan/OpenCode-Setup/releases">Releases</a></footer>
+<script src="catalog.js"></script>
+<script src="site.js"></script>
+</html>

@@ -3,7 +3,8 @@
 Resume a project, focus on one change and get it ready to ship.
 **17 skills · 10 agents · 14 commands · 4 built-in theme choices.**
 
-[Search helpers and preview themes](https://jaquevan.github.io/OpenCode-Setup/) ·
+[Set up local or hosted models](https://jaquevan.github.io/OpenCode-Setup/) ·
+[Search helpers and preview themes](https://jaquevan.github.io/OpenCode-Setup/helpers.html) ·
 [Helper catalog](CATALOG.md) · [Other tools, memory and recovery](GUIDE.md) ·
 [Releases](https://github.com/jaquevan/OpenCode-Setup/releases) ·
 [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)

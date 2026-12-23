@@ -2,53 +2,74 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenCode Setup · Helper library</title>
+<title>OpenCode Setup</title>
+<meta name="description" content="Install OpenCode, choose a local model for 16 or 32 GB of RAM, or connect an AI service.">
 <link rel="stylesheet" href="style.css">
-<header><strong>OpenCode Setup</strong><nav>
-<a href="#library">Library</a> <a href="#themes">Themes</a>
-<a href="https://github.com/jaquevan/OpenCode-Setup/blob/main/GUIDE.md">Guide</a>
-<a href="https://github.com/jaquevan/OpenCode-Setup">GitHub ↗</a>
-</nav></header>
 <main>
-<section class="intro">
-<div><small>Developer toolkit</small>
-<h1>Pick up where<br>you left off.</h1>
-<p>Portable skills, agents and commands for OpenCode. Bring the skills to Codex, Claude Code, Cursor and Copilot too.</p></div>
-<div class="terminal"><strong>Quick start</strong>
+<h1>OpenCode Setup</h1>
+<p>OpenCode needs a model to answer questions and edit code. You can run one on your computer or use an account you already have.</p>
+<p><a class="button primary" href="https://opencode.ai/download">Download OpenCode</a>
+<a class="button" href="https://opencode.ai/docs/">Install the CLI</a></p>
+<p>Open a project folder in OpenCode. If you use the terminal, run <code>opencode</code> from that folder.</p>
+
+<h2>Choose a model</h2>
+<nav aria-label="Model setup">
+<a class="button" href="#local">Run locally</a>
+<a class="button" href="#service">Connect an AI service</a>
+</nav>
+
+<section id="local">
+<h2>Run locally with Ollama</h2>
+<p>Start here if you want to run a model without an API key. <a href="https://ollama.com/download">Install Ollama</a> and open the app. On Linux, if the service isn’t running, start <code>ollama serve</code> in a separate terminal.</p>
+<p>Pick one model based on your computer’s RAM. Run its command in a terminal.</p>
+<h3>16 GB RAM · Qwen3.5 4B</h3>
+<p>Try this for explaining a function or making small edits. The download is about 3–4 GB.</p>
+<pre><code>ollama pull qwen3.5:4b</code></pre>
+<h3>32 GB RAM · Qwen3.5 9B</h3>
+<p>Try this for debugging or writing tests. The download is about 7 GB. Use the 4B model if you prefer faster replies.</p>
+<pre><code>ollama pull qwen3.5:9b</code></pre>
+<p>These are starting points. Running a model takes more memory than the download size. Speed depends on your CPU, GPU, available video memory and how much code you send.</p>
+<ol>
+<li>In Ollama settings, set the context length to <strong>64K</strong>, the minimum <a href="https://docs.ollama.com/integrations/opencode">Ollama recommends for OpenCode</a>. On a headless server, use the <a href="https://docs.ollama.com/context-length">context length instructions</a>.</li>
+<li>In OpenCode v2, enter <code>/models</code> and select your Qwen model under <strong>Ollama</strong>. OpenCode detects the running local server automatically.</li>
+</ol>
+<details><summary>Model missing or running slowly?</summary>
+<p>Run <code>ollama list</code> to check the download. Make sure Ollama is running on the same computer as OpenCode at <code>127.0.0.1:11434</code>. Reopen <code>/models</code> after discovery. If memory runs low, close other apps or try the smaller model. If 64K still won’t fit, use a hosted provider.</p>
+<p><a href="https://ollama.com/library/qwen3.5">Model sizes</a> · <a href="https://opencode.ai/docs/providers/#ollama">Local provider settings</a></p>
+</details>
+</section>
+<section id="service">
+<h2>Connect an AI service</h2>
+<p>You can skip Ollama. Hosted services receive your prompts and any code included in the request. Check your plan and usage limits first.</p>
+<ol>
+<li>In OpenCode, type <code>/connect</code> and choose your provider.</li>
+<li>Sign in through the browser or enter an API key when prompted. Keep keys out of chat and project files.</li>
+<li>Type <code>/models</code> and select a model from the connected provider.</li>
+</ol>
+<details><summary>ChatGPT or OpenAI API</summary><p>Choose <strong>OpenAI</strong>. With ChatGPT Plus or Pro, select <strong>Sign in with ChatGPT</strong> and finish in your browser. For API billing, choose the API key option instead.</p></details>
+<details><summary>Anthropic Claude</summary><p>Choose <strong>Anthropic</strong> and enter an API key from the <a href="https://console.anthropic.com/">Anthropic Console</a>. A Claude chat subscription and API billing are separate.</p></details>
+<details><summary>Google Gemini</summary><p>Choose <strong>Gemini API key</strong> and enter a key from <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. If you have an eligible Google AI Ultra plan, select its sign-in option instead.</p></details>
+<details><summary>GitHub Copilot</summary><p>Choose <strong>GitHub Copilot</strong>, then GitHub.com or GitHub Enterprise. Follow the device authorization prompt in your browser and return to OpenCode. Your plan and organization policies determine which models are available.</p></details>
+<p><a href="https://opencode.ai/docs/providers/">All supported providers and sign-in options</a></p>
+</section>
+<section>
+<h2>Check your setup</h2>
+<p>Try this in a project that has a README:</p>
+<pre>Read the README and tell me how to run this project. Don’t change any files.</pre>
+<p>Check the selected provider and compare the answer with the README. If the model can’t read it, check file permissions and whether the model supports tools.</p>
+</section>
+<section>
+<h2>Optional settings and shortcuts</h2>
+<p>OpenCode works without this kit. To add the settings, commands and helpers from this repository, install Git and Python 3.9 or later, then run:</p>
 <pre>git clone https://github.com/jaquevan/OpenCode-Setup.git
 cd OpenCode-Setup</pre>
-<small>macOS / Linux</small><pre>python3 install.py --interactive</pre>
-<small>Windows</small><pre>py -3 install.py --interactive</pre>
-<a href="https://github.com/jaquevan/OpenCode-Setup#quick-start">Prerequisites and setup ↗</a></div>
+<h3>Windows PowerShell</h3>
+<pre>py -3 install.py --interactive</pre>
+<h3>macOS or Linux</h3>
+<pre>python3 install.py --interactive</pre>
+<p>Already have settings you like? Add <code>--helpers-only</code> to keep them. Add <code>--dry-run</code> to preview changes.</p>
+<p><a href="https://github.com/jaquevan/OpenCode-Setup/blob/main/GUIDE.md">Backup and restore</a> · <a href="helpers.html">Helpers and themes</a></p>
 </section>
-<section id="library">
-<h2>Helper library</h2>
-<div class="filters">
-<input type="search" id="query" aria-label="Search helpers" placeholder="Search helpers, e.g. checkpoint">
-<select id="kind" aria-label="Filter by type"><option value="">All types</option><option>Skill</option><option>Agent</option><option>Command</option></select>
-</div>
-<p id="count" role="status"></p>
-<div id="results"></div>
-<noscript>Enable JavaScript for search or <a href="https://github.com/jaquevan/OpenCode-Setup/blob/main/CATALOG.md">read the catalog</a>.</noscript>
-</section>
-<section id="themes"><h2>Theme previews</h2>
-<p>Illustrative palettes. Run <code>/themes</code> to see actual terminal colors. System follows your terminal when supported.</p>
-<div class="palettes">
-<pre>Zenburn
-<b>›</b> /focus
-<em>✓</em> Tests passed</pre>
-<pre>Tokyo Night
-<b>›</b> /focus
-<em>✓</em> Tests passed</pre>
-<pre>OpenCode
-<b>›</b> /focus
-<em>✓</em> Tests passed</pre>
-<pre>System
-<b>›</b> /focus
-<em>✓</em> Tests passed</pre>
-</div></section>
 </main>
-<footer>OpenCode Setup · MIT · <a href="https://github.com/jaquevan/OpenCode-Setup/releases">Releases</a></footer>
-<script src="catalog.js"></script>
-<script src="site.js"></script>
+<footer>Independent setup guide · <a href="https://github.com/jaquevan/OpenCode-Setup">GitHub</a></footer>
 </html>
