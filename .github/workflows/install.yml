@@ -1,0 +1,38 @@
+name: Installer
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check settings, helpers and conflict handling
+        shell: python {0}
+        run: |
+          import json, os, subprocess, sys, tempfile
+          from pathlib import Path
+          with tempfile.TemporaryDirectory() as home:
+              os.environ["XDG_CONFIG_HOME"] = home
+              root = Path(home) / "opencode"
+              def run(*args):
+                  return subprocess.run([sys.executable, "install.py", *args]).returncode
+              assert run("--dry-run") == 0 and not root.exists()
+              assert run("--helpers-only") == 0 and not (root / "cli.json").exists()
+              assert len(list(root.glob("agents/*.md"))) == 4
+              assert len(list(root.glob("skills/*/SKILL.md"))) == 10
+              assert run("tokyonight") == run("tokyonight") == 0
+              assert json.loads((root / "cli.json").read_bytes())["theme"]["name"] == "tokyonight"
+              if os.name == "nt":
+                  assert "shell" not in json.loads((root / "opencode.jsonc").read_bytes())
+              local = root / "AGENTS.md"
+              local.write_text("local")
+              assert run("tokyonight") != 0 and local.read_text() == "local"

@@ -2,7 +2,14 @@
 !/.gitignore
 !/README.md
 !/install.sh
+!/install.py
+!/CATALOG.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/install.yml
 !/opencode/
+!/opencode/agents/
+!/opencode/agents/*.md
 !/opencode/AGENTS.md
 !/opencode/cli.json
 !/opencode/opencode.jsonc
