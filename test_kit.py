@@ -9,6 +9,7 @@ from pathlib import Path
 import memory
 import install
 import lifecycle
+import catalog
 
 SOURCE = Path(__file__).parent / "opencode"
 
@@ -44,6 +45,10 @@ class LifecycleTests(unittest.TestCase):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_published_catalog(self):
+        self.assertEqual(catalog.OUTPUT.read_text(encoding="utf-8"), catalog.render(),
+                         "Regenerate with python catalog.py")
+
     def test_adapters(self):
         for tool in install.TOOLS:
             files = install.payload(tool, "zenburn", False, False)

@@ -6,6 +6,8 @@ you tested. Keep source definitions under `opencode/` and follow the
 assumptions in shared skills. Describe any new write or network behavior.
 Use sample data; don't include local settings, credentials or real notes.
 
+Regenerate the searchable library with `python3 catalog.py` and commit
+`docs/catalog.js` with helper edits. Open `docs/index.html` for an offline preview.
 Run `python3 -m unittest`, `python3 install.py --dry-run` and `git diff --check`.
 On Windows replace `python3` with `py -3`. Verify a real example in the
 affected client when available. CI checks installation on three OSes.

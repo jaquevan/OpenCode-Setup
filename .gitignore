@@ -10,6 +10,13 @@
 !/LICENSE
 !/CONTRIBUTING.md
 !/GUIDE.md
+!/catalog.py
+!/docs/
+!/docs/index.html
+!/docs/catalog.js
+!/docs/site.js
+!/docs/style.css
+!/docs/.nojekyll
 !/.github/
 !/.github/workflows/
 !/.github/workflows/install.yml

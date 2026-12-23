@@ -1,0 +1,31 @@
+* { box-sizing:border-box }
+body { margin:auto; width:min(1100px,92%); color:#172e29; background:#fafbf7; font:1rem/1.55 system-ui,sans-serif }
+header,nav,.filters { display:flex; align-items:center; flex-wrap:wrap; gap:1rem }
+header,footer { padding:1.4rem 0; border-bottom:1px solid #cbd8cf; justify-content:space-between }
+a,small { color:#10614d }
+a { text-underline-offset:4px }
+:focus-visible { outline:3px solid #b35d00; outline-offset:4px }
+section { padding:3rem 0; border-bottom:1px solid #cbd8cf }
+.intro { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center }
+h1,h2 { line-height:1.05; letter-spacing:-.05em; margin:.6rem 0 1.25rem }
+h1 { font-size:clamp(2.6rem,6vw,4.8rem) }
+h2 { font-size:2.25rem }
+small { font:700 .8rem monospace; text-transform:uppercase; letter-spacing:.07em }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font: .92rem/1.6 monospace }
+.terminal,.palettes pre { padding:1.5rem; background:#182c27; color:#fafbf7; border-radius:14px }
+.terminal a,.terminal small { color:#a7eed3 }
+input,select,details { background:white; border:1px solid #acbfb5; border-radius:10px; padding:1rem; color:inherit; font:inherit }
+input { flex:1; min-width:0 }
+#results,.palettes { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr)); align-items:start }
+summary { cursor:pointer; overflow-wrap:anywhere }
+summary strong,summary span { display:block; margin-top:.45rem }
+summary strong { font:700 1.08rem monospace }
+details[open] { border-color:#10614d }
+.palettes { grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)) }
+.palettes pre { color:#dcdccc; background:#3f3f3f }
+.palettes pre:nth-child(2) { color:#c0caf5; background:#1a1b26 }
+.palettes pre:nth-child(3) { color:#f5f5f5; background:#151515 }
+.palettes pre:last-child { color:CanvasText; background:Canvas; border:1px solid }
+.palettes pre:not(:last-child) b { color:#ffc78a }
+.palettes pre:not(:last-child) em { color:#99ddb0 }
+@media(max-width:780px) { .intro { grid-template-columns:minmax(0,1fr) } section { padding:2rem 0 } }
