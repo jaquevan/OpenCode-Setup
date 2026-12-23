@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+from lifecycle import apply
 
 SOURCE = Path(__file__).resolve().parent / "opencode"
 TOOLS = ("opencode", "codex", "claude", "cursor", "copilot")
@@ -50,54 +51,43 @@ def payload(tool, theme, skills_only, helpers_only):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("theme", nargs="?", default="zenburn", choices=THEMES)
+    parser.add_argument("theme", nargs="?", choices=THEMES)
     parser.add_argument("--tool", choices=TOOLS, default="opencode")
     parser.add_argument("--interactive", action="store_true")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--skills-only", action="store_true")
     group.add_argument("--helpers-only", action="store_true", help="Skills and agents only")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--skip-existing", action="store_true", help="Skip conflicting paths")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--backup", action="store_true")
+    action.add_argument("--restore", metavar="ID", help="Restore snapshot, including previously absent files")
+    action.add_argument("--update", action="store_true")
+    action.add_argument("--uninstall", action="store_true")
     args = parser.parse_args()
     if args.interactive:
         args.tool = input(f"Tool {TOOLS} [{args.tool}]: ").strip() or args.tool
         if args.tool not in TOOLS:
             parser.error("Unknown tool")
-        if args.tool == "opencode" and not (args.skills_only or args.helpers_only):
-            args.theme = input(f"Theme {THEMES} [{args.theme}]: ").strip() or args.theme
+        if args.tool == "opencode" and not any((args.skills_only, args.helpers_only, args.backup,
+                                                args.restore, args.update, args.uninstall)):
+            args.theme = input(f"Theme {THEMES} [{args.theme or 'zenburn'}]: ").strip() or args.theme or "zenburn"
             if args.theme not in THEMES:
                 parser.error("Unknown theme")
     root = destination(args.tool)
-    files = payload(args.tool, args.theme, args.skills_only, args.helpers_only)
-    if Path("opencode.jsonc") in files:
+    files = payload(args.tool, args.theme or "zenburn", args.skills_only, args.helpers_only)
+    if args.update and not args.theme and (root / "cli.json").exists():
+        files.pop(Path("cli.json"), None)
+    if Path("opencode.jsonc") in files and not (args.backup or args.uninstall or args.restore or args.skip_existing):
         if os.path.lexists(root / "opencode.json"):
             parser.error("Existing opencode.json. Try --helpers-only.")
 
-    pending = {}
-    for relative, data in sorted(files.items()):
-        target = root / relative
-        for folder in target.parents:
-            if folder.is_symlink() or getattr(folder, "is_junction", lambda: False)():
-                parser.error(f"Review linked directory first: {folder}")
-            if folder.exists() and not folder.is_dir():
-                parser.error(f"Not a directory: {folder}")
-            if folder == root:
-                break
-        if os.path.lexists(target):
-            if not target.is_symlink() and target.is_file() and target.read_bytes() == data:
-                continue
-            parser.error(f"Existing settings differ: {target}. Back up and merge manually.")
-        pending[target] = data
-
-    if args.interactive and not args.dry_run:
-        if input(f"Install {len(pending)} files in {root}? [y/N] ").lower() != "y":
-            return
-    for target, data in pending.items():
-        print(target)
-        if not args.dry_run:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with target.open("xb") as out:
-                out.write(data)
-    print(f"{len(pending)} files {'planned' if args.dry_run else 'installed'} in {root}")
+    if os.path.lexists(root / "opencode.json") and args.skip_existing:
+        files.pop(Path("opencode.jsonc"), None)
+    try:
+        apply(root, files, args)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

@@ -1,13 +1,46 @@
 import subprocess
 import json
+import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 import memory
 import install
+import lifecycle
 
 SOURCE = Path(__file__).parent / "opencode"
+
+
+class LifecycleTests(unittest.TestCase):
+    def test_update_remove_restore(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ, XDG_CONFIG_HOME=tmp, XDG_STATE_HOME=tmp)
+            root = Path(tmp) / "opencode"
+
+            def run(*args):
+                return subprocess.run([sys.executable, "install.py", *args], env=env,
+                                      capture_output=True, text=True, check=True).stdout
+
+            run("system")
+            local = root / "AGENTS.md"
+            local.write_text("custom")
+            backup = run("--backup").split("Backup: ")[1].split()[0]
+            local.write_text("other")
+            run("--update")
+            self.assertEqual(local.read_text(), "other")
+            self.assertEqual(json.loads((root / "cli.json").read_bytes())["theme"]["name"], "system")
+            run("--restore", backup)
+            self.assertEqual(local.read_text(), "custom")
+            run("--update", "tokyonight")
+            self.assertEqual(json.loads((root / "cli.json").read_bytes())["theme"]["name"], "tokyonight")
+            run("--uninstall")
+            self.assertEqual(local.read_text(), "custom")
+            self.assertFalse((root / "cli.json").exists())
+
+    def test_sandbox(self):
+        self.assertNotEqual(lifecycle.state_dir(Path("one")), lifecycle.state_dir(Path("two")))
 
 
 class CatalogTests(unittest.TestCase):

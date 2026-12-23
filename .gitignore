@@ -3,6 +3,7 @@
 !/README.md
 !/install.sh
 !/install.py
+!/lifecycle.py
 !/memory.py
 !/test_kit.py
 !/CATALOG.md
