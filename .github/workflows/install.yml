@@ -9,12 +9,13 @@ jobs:
         os: [windows-latest, ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - run: python -m unittest
       - name: Check settings, helpers and conflict handling
         shell: python {0}
         run: |
@@ -27,8 +28,9 @@ jobs:
                   return subprocess.run([sys.executable, "install.py", *args]).returncode
               assert run("--dry-run") == 0 and not root.exists()
               assert run("--helpers-only") == 0 and not (root / "cli.json").exists()
-              assert len(list(root.glob("agents/*.md"))) == 4
-              assert len(list(root.glob("skills/*/SKILL.md"))) == 10
+              for pattern in ["agents/*.md", "skills/*/SKILL.md"]:
+                  expected = {p.name + p.parent.name for p in Path("opencode").glob(pattern)}
+                  assert expected and expected == {p.name + p.parent.name for p in root.glob(pattern)}
               assert run("tokyonight") == run("tokyonight") == 0
               assert json.loads((root / "cli.json").read_bytes())["theme"]["name"] == "tokyonight"
               if os.name == "nt":
