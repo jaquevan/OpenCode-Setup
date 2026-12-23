@@ -10,6 +10,13 @@ SOURCE = Path(__file__).parent / "opencode"
 
 
 class CatalogTests(unittest.TestCase):
+    def test_commands(self):
+        commands = {p.stem for p in SOURCE.glob("commands/*.md")}
+        required = "focus teach pair normal challenge caveman new-project prototype refactor test document commit release deploy"
+        self.assertTrue(set(required.split()) <= commands)
+        for path in SOURCE.glob("commands/*.md"):
+            self.assertIn("$ARGUMENTS", path.read_text(encoding="utf-8"))
+
     def test_definitions(self):
         for name in ("cli.json", "opencode.jsonc"):
             self.assertIsInstance(json.loads((SOURCE / name).read_bytes()), dict)

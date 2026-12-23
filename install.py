@@ -21,6 +21,7 @@ def main():
     files = list(SOURCE.glob("skills/*/SKILL.md"))
     if not args.skills_only:
         files.extend(SOURCE.glob("agents/*.md"))
+        files.extend(SOURCE.glob("commands/*.md"))
     if not (args.skills_only or args.helpers_only):
         files.extend(SOURCE / name for name in ("AGENTS.md", "cli.json", "opencode.jsonc"))
         if os.path.lexists(root / "opencode.json"):

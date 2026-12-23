@@ -10,6 +10,8 @@
 !/.github/workflows/
 !/.github/workflows/install.yml
 !/opencode/
+!/opencode/commands/
+!/opencode/commands/*.md
 !/opencode/agents/
 !/opencode/agents/*.md
 !/opencode/AGENTS.md
