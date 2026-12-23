@@ -19,9 +19,23 @@ draft. Don't publish.” For a single task, name a skill directly in chat.
   The primary agent supplies Git ranges, diffs and test results.
 - **Style** · Explicitly request `caveman` for a compressed answer.
 
-Specialists have no shell, file editing or further delegation permission.
-They inherit the chosen model. The orchestrator handles implementation and
-checks. No agent requires a vendor-specific model or external integration.
+Other specialists: `personal-architect` recommends boundaries, `personal-developer`
+edits assigned files, `personal-reviewer` finds regressions, `personal-tester`
+designs cases, `personal-documentation` drafts instructions and `personal-coach`
+recommends a small next step. All specialists deny shell and delegation.
+Only the developer allows editing; its file scope is a prompt instruction.
+The orchestrator handles integration and verification.
+
+## Commands and skills
+
+- **Focus skills:** `resume`, `focus-mode`, `unstuck`, `parking-lot`,
+  `brain-dump`, `daily-brief`, `ship-it`.
+- **Conversation:** `/focus`, `/teach`, `/pair`, `/challenge`, `/normal`.
+  These steer the current conversation, not application settings.
+  `/caveman` applies to one response.
+- **Build:** `/new-project`, `/prototype`, `/refactor`, `/test`, `/document`.
+- **Deliver:** `/commit`, `/release`, `/deploy`. These prepare drafts or
+  guidance; they do not authorize pushing, publishing or remote changes.
 
 ## Conventions
 
@@ -37,6 +51,8 @@ checks. No agent requires a vendor-specific model or external integration.
 - **Settings = environment.** `cli.json` handles terminal appearance;
   `opencode.jsonc` handles runtime settings. Keep local paths, provider keys,
   personal notes and machine-specific overrides outside the starter kit.
-- **Adding helpers.** The installer discovers both folder patterns above.
-  Update this catalog, README counts and installer workflow expectations.
+- **Command = shortcut.** Put a Markdown prompt in `opencode/commands/<id>.md`.
+  Include `$ARGUMENTS` for the request. Check for conflicts with client commands.
+- **Adding helpers.** The installer discovers these folder patterns.
+  Update this catalog and README counts.
   Preview with `--dry-run` before installing.

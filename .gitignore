@@ -7,6 +7,9 @@
 !/memory.py
 !/test_kit.py
 !/CATALOG.md
+!/LICENSE
+!/CONTRIBUTING.md
+!/GUIDE.md
 !/.github/
 !/.github/workflows/
 !/.github/workflows/install.yml
