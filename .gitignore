@@ -1,0 +1,11 @@
+*
+!/.gitignore
+!/README.md
+!/install.sh
+!/opencode/
+!/opencode/AGENTS.md
+!/opencode/cli.json
+!/opencode/opencode.jsonc
+!/opencode/skills/
+!/opencode/skills/*/
+!/opencode/skills/*/SKILL.md
