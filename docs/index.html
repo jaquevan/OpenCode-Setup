@@ -7,19 +7,17 @@
 <link rel="stylesheet" href="style.css">
 <main>
 <h1>OpenCode Setup</h1>
-<p>OpenCode needs a model to answer questions and edit code. You can run one on your computer or use an account you already have.</p>
+<p>Install OpenCode, open a project folder, then choose how to connect a model.</p>
 <p><a class="button primary" href="https://opencode.ai/download">Download OpenCode</a>
-<a class="button" href="https://opencode.ai/docs/">Install the CLI</a></p>
-<p>Open a project folder in OpenCode. If you use the terminal, run <code>opencode</code> from that folder.</p>
-
-<h2>Choose a model</h2>
-<nav aria-label="Model setup">
-<a class="button" href="#local">Run locally</a>
-<a class="button" href="#service">Connect an AI service</a>
+<a class="button" href="https://github.com/jaquevan/OpenCode-Setup">View on GitHub</a></p>
+<nav class="links" aria-label="Resources">
+<a href="https://opencode.ai/docs/">OpenCode docs</a>
+<a href="https://ollama.com/download">Download Ollama</a>
+<a href="https://github.com/jaquevan/OpenCode-Setup/releases/latest">Latest release</a>
 </nav>
-
-<section id="local">
-<h2>Run locally with Ollama</h2>
+<h2>Choose a model</h2>
+<details id="local">
+<summary>Run locally with Ollama · 16 or 32 GB RAM</summary>
 <p>Start here if you want to run a model without an API key. <a href="https://ollama.com/download">Install Ollama</a> and open the app. On Linux, if the service isn’t running, start <code>ollama serve</code> in a separate terminal.</p>
 <p>Pick one model based on your computer’s RAM. Run its command in a terminal.</p>
 <h3>16 GB RAM · Qwen3.5 4B</h3>
@@ -37,9 +35,9 @@
 <p>Run <code>ollama list</code> to check the download. Make sure Ollama is running on the same computer as OpenCode at <code>127.0.0.1:11434</code>. Reopen <code>/models</code> after discovery. If memory runs low, close other apps or try the smaller model. If 64K still won’t fit, use a hosted provider.</p>
 <p><a href="https://ollama.com/library/qwen3.5">Model sizes</a> · <a href="https://opencode.ai/docs/providers/#ollama">Local provider settings</a></p>
 </details>
-</section>
-<section id="service">
-<h2>Connect an AI service</h2>
+</details>
+<details id="service">
+<summary>Connect ChatGPT, Claude, Gemini or GitHub Copilot</summary>
 <p>You can skip Ollama. Hosted services receive your prompts and any code included in the request. Check your plan and usage limits first.</p>
 <ol>
 <li>In OpenCode, type <code>/connect</code> and choose your provider.</li>
@@ -51,16 +49,17 @@
 <details><summary>Google Gemini</summary><p>Choose <strong>Gemini API key</strong> and enter a key from <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. If you have an eligible Google AI Ultra plan, select its sign-in option instead.</p></details>
 <details><summary>GitHub Copilot</summary><p>Choose <strong>GitHub Copilot</strong>, then GitHub.com or GitHub Enterprise. Follow the device authorization prompt in your browser and return to OpenCode. Your plan and organization policies determine which models are available.</p></details>
 <p><a href="https://opencode.ai/docs/providers/">All supported providers and sign-in options</a></p>
-</section>
-<section>
-<h2>Check your setup</h2>
+</details>
+<details>
+<summary>Check your setup</summary>
 <p>Try this in a project that has a README:</p>
 <pre>Read the README and tell me how to run this project. Don’t change any files.</pre>
 <p>Check the selected provider and compare the answer with the README. If the model can’t read it, check file permissions and whether the model supports tools.</p>
-</section>
-<section>
-<h2>Optional settings and shortcuts</h2>
-<p>OpenCode works without this kit. To add the settings, commands and helpers from this repository, install Git and Python 3.9 or later, then run:</p>
+</details>
+<h2>Optional extras</h2>
+<details>
+<summary>Install settings and shortcuts from GitHub</summary>
+<p>Install <a href="https://git-scm.com/downloads">Git</a> and <a href="https://www.python.org/downloads/">Python 3.9 or later</a>, then run:</p>
 <pre>git clone https://github.com/jaquevan/OpenCode-Setup.git
 cd OpenCode-Setup</pre>
 <h3>Windows PowerShell</h3>
@@ -68,8 +67,17 @@ cd OpenCode-Setup</pre>
 <h3>macOS or Linux</h3>
 <pre>python3 install.py --interactive</pre>
 <p>Already have settings you like? Add <code>--helpers-only</code> to keep them. Add <code>--dry-run</code> to preview changes.</p>
-<p><a href="https://github.com/jaquevan/OpenCode-Setup/blob/main/GUIDE.md">Backup and restore</a> · <a href="helpers.html">Helpers and themes</a></p>
-</section>
+</details>
+<p><a href="helpers.html">Helpers and themes</a> · <a href="https://github.com/jaquevan/OpenCode-Setup/blob/main/GUIDE.md">Backup and restore</a></p>
 </main>
-<footer>Independent setup guide · <a href="https://github.com/jaquevan/OpenCode-Setup">GitHub</a></footer>
+<footer class="links"><a href="https://opencode.ai/docs/troubleshooting/">Troubleshooting</a>
+<a href="https://github.com/jaquevan/OpenCode-Setup/issues">Report a setup issue</a></footer>
+<script>
+function openSection() {
+  const section = document.getElementById(location.hash.slice(1))
+  if (section instanceof HTMLDetailsElement) section.open = true
+}
+addEventListener('hashchange', openSection)
+openSection()
+</script>
 </html>
