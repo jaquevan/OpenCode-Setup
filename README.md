@@ -1,4 +1,4 @@
-# AI Workspace · OpenCode starter kit
+# OpenCode Setup
 
 **10 skills · 4 agents · 4 theme choices** for [OpenCode v2](https://opencode.ai/docs/).
 Resume interrupted work, finish a feature, review a screen or draft a release.
@@ -9,8 +9,8 @@ Resume interrupted work, finish a feature, review a screen or draft a release.
 Install Git, Python 3.9+ and OpenCode v2. Clone once:
 
 ```sh
-git clone https://github.com/jaquevan/ai-workspace.git
-cd ai-workspace
+git clone https://github.com/jaquevan/OpenCode-Setup.git
+cd OpenCode-Setup
 ```
 
 **Windows · PowerShell**
