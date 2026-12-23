@@ -5,11 +5,22 @@ import unittest
 from pathlib import Path
 
 import memory
+import install
 
 SOURCE = Path(__file__).parent / "opencode"
 
 
 class CatalogTests(unittest.TestCase):
+    def test_adapters(self):
+        for tool in install.TOOLS:
+            files = install.payload(tool, "zenburn", False, False)
+            self.assertIn(Path("skills/resume/SKILL.md"), files)
+            if tool == "opencode":
+                self.assertIn(Path("commands/teach.md"), files)
+            else:
+                self.assertTrue(all(p.parts[0] == "skills" for p in files))
+                self.assertNotIn(b"$ARGUMENTS", files[Path("skills/workspace-teach/SKILL.md")])
+
     def test_commands(self):
         commands = {p.stem for p in SOURCE.glob("commands/*.md")}
         required = "focus teach pair normal challenge caveman new-project prototype refactor test document commit release deploy"
